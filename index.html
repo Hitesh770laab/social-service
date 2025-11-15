@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Welcome — Community Issue Reporter</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- styles -->
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* small landing page-specific overrides kept minimal */
+    .landing {
+      text-align: center;
+      padding: 48px;
+      max-width: 900px;
+    }
+
+    .landing h1 {
+      font-size: 2.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .landing p {
+      color: #555;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn-get {
+      display: inline-block;
+      padding: 12px 22px;
+      background: #1a73e8;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-scene" aria-hidden="true">
+    <span class="shape s1"></span>
+    <span class="shape s2"></span>
+    <span class="shape s3"></span>
+    <span class="shape s4"></span>
+    <span class="shape s5"></span>
+    <span class="shape s6"></span>
+  </div>
+
+  <a class="mini-logo" href="main.html" aria-label="Open app">
+    <!-- refined CIR SVG mark -->
+    <svg width="44" height="44" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+      focusable="false">
+      <defs>
+        <linearGradient id="g1" x1="0%" x2="100%" y1="0%" y2="100%">
+          <stop offset="0%" stop-color="#1a73e8" />
+          <stop offset="100%" stop-color="#7c3aed" />
+        </linearGradient>
+      </defs>
+      <rect rx="12" width="64" height="64" fill="url(#g1)" />
+      <text x="50%" y="54%" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="20"
+        fill="#ffffff">CIR</text>
+    </svg>
+  </a>
+
+  <main class="landing">
+    <h1>Community Issue Reporter</h1>
+    <p class="tagline">Report issues in your neighborhood quickly — take a photo, add details, and generate a shareable
+      report.</p>
+
+    <p>
+      <a class="btn-get" id="getStartedBtn" href="main.html">Get Started</a>
+    </p>
+
+    <div
+      style="margin-top:14px; font-size:0.95rem; color:#555; display:flex; gap:16px; align-items:center; justify-content:center;">
+      <label style="cursor:pointer; user-select:none;">
+        <input id="skipLanding" type="checkbox" style="margin-right:8px; vertical-align:middle"> Don't show this landing
+        page again
+      </label>
+      <a id="resetLandingLink" href="#" style="color:#666; font-size:0.9rem; text-decoration:underline;">Reset
+        preferences</a>
+    </div>
+
+    <p style="margin-top:24px; color:#666; font-size:0.95rem;">Already know what to do? Click Get Started to open the
+      main app.</p>
+  </main>
+
+  <script>
+    // Landing behavior: apply saved theme, redirect if skipLanding, wire controls
+    (function () {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.body.setAttribute('data-theme', 'dark');
+        }
+        if (localStorage.getItem('skipLanding') === 'true') {
+          location.href = 'main.html';
+          return;
+        }
+      } catch (e) {/* ignore */ }
+
+      const chk = document.getElementById('skipLanding');
+      const btn = document.getElementById('getStartedBtn');
+      const resetLink = document.getElementById('resetLandingLink');
+      try { chk.checked = localStorage.getItem('skipLanding') === 'true'; } catch (e) { }
+      if (btn) { btn.addEventListener('click', function () { try { localStorage.setItem('skipLanding', chk.checked ? 'true' : 'false'); } catch (e) { } }); }
+      if (resetLink) { resetLink.addEventListener('click', function (ev) { ev.preventDefault(); try { localStorage.removeItem('skipLanding'); localStorage.removeItem('theme'); alert('Preferences reset.'); } catch (e) { } }); }
+    })();
+  </script>
+</body>
+
+</html>

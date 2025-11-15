@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Community Issue Reporter — App</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- jsPDF for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header class="site-header">
+            <nav class="top-nav" aria-label="Top navigation">
+                <a class="logo" href="index.html" aria-label="Go to landing">
+                    <!-- refined CIR SVG mark -->
+                    <svg class="logo-mark" width="48" height="48" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true" focusable="false">
+                        <defs>
+                            <linearGradient id="g2" x1="0%" x2="100%" y1="0%" y2="100%">
+                                <stop offset="0%" stop-color="#1a73e8" />
+                                <stop offset="100%" stop-color="#7c3aed" />
+                            </linearGradient>
+                        </defs>
+                        <rect rx="12" width="64" height="64" fill="url(#g2)" />
+                        <text x="50%" y="54%" text-anchor="middle" font-family="Inter, Arial, sans-serif"
+                            font-weight="700" font-size="20" fill="#ffffff">CIR</text>
+                    </svg>
+                </a>
+
+                <div class="nav-items">
+                    <a class="nav-link" href="main.html">Dashboard</a>
+                    <a class="nav-link" href="#about">About</a>
+                </div>
+
+                <div class="nav-actions">
+                    <button id="themeToggle" class="theme-toggle" aria-pressed="false"
+                        title="Toggle dark mode">🌙</button>
+                </div>
+            </nav>
+
+            <div class="title">
+                <h1>Community Issue Reporter</h1>
+                <p class="tagline">Report potholes, garbage, broken lights — generate a shareable report in seconds.</p>
+            </div>
+        </header>
+
+        <main class="card">
+            <form id="reportForm">
+                <label class="field">
+                    <span>Issue photo</span>
+                    <input type="file" id="photoInput" accept="image/*" capture="environment">
+                </label>
+
+                <div id="photoPreview" class="photo-preview">No image selected</div>
+
+                <div class="row">
+                    <label class="field small">
+                        <span>Issue type</span>
+                        <select id="issueType" required>
+                            <option value="">Select</option>
+                            <option>Pothole</option>
+                            <option>Garbage / Waste</option>
+                            <option>Broken streetlight</option>
+                            <option>Waterlogging</option>
+                            <option>Vandalism</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+
+                    <label class="field small">
+                        <span>Severity</span>
+                        <select id="severity">
+                            <option>Low</option>
+                            <option>Medium</option>
+                            <option>High</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label class="field">
+                    <span>Description</span>
+                    <textarea id="description" rows="4" placeholder="Short description..."></textarea>
+                </label>
+
+                <div class="row">
+                    <label class="field small">
+                        <span>Your name (optional)</span>
+                        <input type="text" id="reporterName" placeholder="Name">
+                    </label>
+                    <label class="field small">
+                        <span>Contact (optional)</span>
+                        <input type="text" id="contact" placeholder="Email / Phone">
+                    </label>
+                </div>
+
+                <div class="row">
+                    <button type="button" id="getLocationBtn">Get location</button>
+                    <div id="locationTxt" class="location-txt">Location: unknown</div>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" id="generatePdfBtn">Generate PDF Report</button>
+                    <button type="button" id="saveLocalBtn">Save locally</button>
+                </div>
+            </form>
+        </main>
+
+        <section class="card submissions">
+            <h2>Saved submissions (local)</h2>
+            <ul id="submissionsList"></ul>
+        </section>
+
+        <footer>
+
+            <large>Made for Vibeathon</large>
+            <span style="margin-left:12px;"><a href="#" onclick="resetPreferences(); return false;"
+                    style="font-size:0.9rem;">Reset preferences</a></span>
+        </footer>
+</body>
+
+</html>
